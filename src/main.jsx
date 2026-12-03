@@ -148,12 +148,37 @@ function Countdown() {
   );
 }
 
-function EventSection({ id, title, event, symbol }) {
+function AnimatedIcon({ kind }) {
+  const icon = useRef(null);
+
+  useEffect(() => {
+    const element = icon.current;
+    if (!('IntersectionObserver' in window)) {
+      element.classList.add('section-icon--visible');
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      element.classList.toggle('section-icon--visible', entry.intersectionRatio >= 0.5);
+    }, { threshold: 0.5 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span ref={icon} className={`section-icon section-icon--${kind}`} aria-hidden="true">
+      <span className="section-icon__first" />
+      <span className="section-icon__second" />
+      <span className="section-icon__third">{kind === 'balloons' ? '♡' : ''}</span>
+    </span>
+  );
+}
+
+function EventSection({ id, title, event, icon }) {
   const { at, venue, address, mapUrl } = event;
 
   return (
     <section className="event section" aria-labelledby={id}>
-      <span className="event__symbol" aria-hidden="true">{symbol}</span>
+      <AnimatedIcon kind={icon} />
       <h2 id={id}>{title}</h2>
       <p className="event__venue">{venue}</p>
       <p className="event__address">{address}</p>
@@ -329,7 +354,7 @@ function Attendance() {
 
   return (
     <section className="attendance section" aria-labelledby="rsvp-title">
-      <span className="attendance__symbol" aria-hidden="true">♡</span>
+      <AnimatedIcon kind="envelope" />
       <h2 id="rsvp-title">Confirmación de asistencia</h2>
       <p className="attendance__message">Completá un formulario por cada invitado y contanos si tiene alguna restricción alimentaria.</p>
       <details className="attendance__disclosure">
@@ -413,8 +438,8 @@ function App() {
           </section>
           <div className="event-list">
             <div className="event-list__inner">
-              <EventSection id="ceremony-title" title="Ceremonia" event={ceremony} symbol="◇" />
-              <EventSection id="party-title" title="Fiesta" event={party} symbol="✧" />
+              <EventSection id="ceremony-title" title="Ceremonia" event={ceremony} icon="rings" />
+              <EventSection id="party-title" title="Fiesta" event={party} icon="balloons" />
             </div>
           </div>
           <Gallery />
