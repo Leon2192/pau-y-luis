@@ -17,4 +17,4 @@ La apertura usa `public/images/sobre1.jpeg` como imagen inicial y reproduce `pub
 
 Editá `src/data/invitation.js` para actualizar nombres, fecha, horarios, zona horaria, ubicación, vestimenta, alias, galería y mensajes. Las fechas deben incluir el desplazamiento horario del evento, por ejemplo `2027-11-20T17:30:00-03:00`. Las imágenes de muestra están en `public/images/` y la composición visual en `src/styles.css`.
 
-Para habilitar la música, guardá el audio en `public/` y asigná su ruta a `audio`, por ejemplo `publicFile('cancion.mp3')`. Para recibir las confirmaciones, configurá `rsvpUrl` con un endpoint HTTPS que acepte solicitudes `POST` en JSON con los campos `name`, `attendance` (`si` o `no`) y `diet`. Sin endpoint, el formulario funciona en modo de prueba y muestra un mensaje al completarlo.
+Para habilitar la música, guardá el audio en `public/` y asigná su ruta a `audio`, por ejemplo `publicFile('cancion.mp3')`. Para cambiar el formulario de confirmación, asigná el enlace de Google Forms al campo `rsvpUrl`.

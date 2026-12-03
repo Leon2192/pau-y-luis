@@ -394,7 +394,7 @@ h1:focus { outline: none; }
   color: var(--wine);
   font-weight: 600;
 }
-.details summary::-webkit-details-marker, .attendance summary::-webkit-details-marker { display: none; }
+.details summary::-webkit-details-marker { display: none; }
 .details summary::after { content: '+'; font: 1.5rem/1 var(--heading); }
 .details__item[open] summary::after { content: '−'; }
 .details__body { padding: 0 .6rem 1.25rem; }
@@ -406,29 +406,7 @@ h1:focus { outline: none; }
 
 .attendance { background: var(--paper); }
 .attendance h2 { max-width: 34rem; margin-inline: auto; text-wrap: balance; }
-.attendance__message { max-width: 30rem; margin: 1rem auto 1.4rem; }
-.form-note { margin: .75rem 0 0; }
-.attendance form { display: grid; gap: 1.2rem; max-width: 29rem; margin: 2rem auto 0; text-align: left; }
-.attendance label { display: grid; gap: .4rem; }
-.attendance label span { font-size: .875rem; }
-.attendance input, .attendance select, .attendance textarea {
-  width: 100%;
-  min-height: 3rem;
-  padding: .65rem .8rem;
-  border: 1px solid #8c8582;
-  border-radius: 0;
-  color: var(--ink);
-  background: var(--light);
-}
-.attendance select {
-  appearance: none;
-  padding-right: 2.5rem;
-  background: linear-gradient(45deg, transparent 48%, currentColor 51%, currentColor 65%, transparent 68%) calc(100% - 1.18rem) 53% / .4rem .4rem no-repeat,
-    linear-gradient(-45deg, transparent 48%, currentColor 51%, currentColor 65%, transparent 68%) calc(100% - .87rem) 53% / .4rem .4rem no-repeat,
-    var(--light);
-}
-.attendance textarea { resize: vertical; }
-.attendance form .button { justify-self: start; }
+.attendance .button { margin-top: 1.4rem; }
 
 .closing { background: var(--plum); color: var(--light); }
 .closing > .monogram { color: #f0cbd3; }

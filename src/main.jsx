@@ -312,70 +312,11 @@ function Details() {
 }
 
 function Attendance() {
-  const [status, setStatus] = useState('');
-  const [sending, setSending] = useState(false);
-  const demo = !invitation.rsvpUrl;
-
-  async function submit(event) {
-    event.preventDefault();
-    if (sending) return;
-    const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form));
-    payload.name = payload.name.trim();
-    if (!payload.name) {
-      form.elements.name.focus();
-      setStatus('Ingresá tu nombre para continuar.');
-      return;
-    }
-
-    if (demo) {
-      setStatus('Respuesta de prueba completada.');
-      form.reset();
-      return;
-    }
-
-    setSending(true);
-    setStatus('');
-    try {
-      const response = await fetch(invitation.rsvpUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error('Respuesta inválida');
-      form.reset();
-      setStatus('Recibimos tu respuesta. ¡Gracias!');
-    } catch {
-      setStatus('No pudimos enviar tu respuesta. Intentá de nuevo.');
-    } finally {
-      setSending(false);
-    }
-  }
-
   return (
     <section className="attendance section" aria-labelledby="rsvp-title">
       <AnimatedIcon kind="envelope" />
       <h2 id="rsvp-title">Confirmación de asistencia</h2>
-      <p className="attendance__message">Completá un formulario por cada invitado y contanos si tiene alguna restricción alimentaria.</p>
-      <details className="attendance__disclosure">
-        <summary className="button">Confirmar mi asistencia</summary>
-        {demo && <p className="form-note">Formulario de prueba.</p>}
-        <form onSubmit={submit}>
-          <label>Nombre y apellido <input name="name" autoComplete="name" required maxLength={120} /></label>
-          <label>¿Vas a venir?
-            <select name="attendance" defaultValue="" required>
-              <option value="" disabled>Elegí una opción</option>
-              <option value="si">Sí, voy a asistir</option>
-              <option value="no">No voy a poder asistir</option>
-            </select>
-          </label>
-          <label>Restricciones alimentarias <span>(opcional)</span>
-            <textarea name="diet" rows={2} maxLength={400} />
-          </label>
-          <button className="button" type="submit" disabled={sending}>{sending ? 'Enviando…' : 'Enviar respuesta'}</button>
-          {status && <p className="feedback" role="status">{status}</p>}
-        </form>
-      </details>
+      <a className="button" href={invitation.rsvpUrl}>Confirmar mi asistencia</a>
     </section>
   );
 }

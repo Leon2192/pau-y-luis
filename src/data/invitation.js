@@ -25,7 +25,7 @@ export const invitation = {
   giftAlias: 'paula.luis.demo',
   cover: publicFile('images/portada.jpeg'),
   audio: '',
-  rsvpUrl: '',
+  rsvpUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSd30Ni7J5W_VDd52avy1mAQN0to6jkOnU-DVGKT9JFQexDI_Q/viewform',
   gallery: [
     { src: publicFile('images/galeria/1.jpeg'), alt: 'Paula y Luis abrazados al aire libre' },
     { src: publicFile('images/galeria/2.jpeg'), alt: 'Paula y Luis sentados en el teatro' },
