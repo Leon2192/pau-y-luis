@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { invitation } from './data/invitation';
-import { downloadCalendar } from './calendar';
 import './styles.css';
 
 const { names, start, timeZone, ceremony, party, gallery, cover, audio } = invitation;
@@ -10,6 +9,7 @@ const initials = names.map((name) => name[0]);
 const timeFormat = new Intl.DateTimeFormat('es-AR', {
   timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
+const dateFormat = new Intl.DateTimeFormat('es-AR', { timeZone, dateStyle: 'long' });
 
 function Monogram() {
   return <span className="monogram" aria-hidden="true">{initials[0]}<i>&amp;</i>{initials[1]}</span>;
@@ -148,14 +148,16 @@ function Countdown() {
   );
 }
 
-function EventSection({ id, title, event }) {
+function EventSection({ id, title, event, symbol }) {
   const { at, venue, address, mapUrl } = event;
 
   return (
     <section className="event section" aria-labelledby={id}>
+      <span className="event__symbol" aria-hidden="true">{symbol}</span>
       <h2 id={id}>{title}</h2>
+      <p className="event__venue">{venue}</p>
+      <p className="event__address">{address}</p>
       <time className="event__time" dateTime={at}>{timeFormat.format(new Date(at))} hs</time>
-      <p className="event__venue">{venue} <span>{address}</span></p>
       <a className="button" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`Cómo llegar a ${venue}`}>
         Cómo llegar
       </a>
@@ -240,7 +242,7 @@ function Gallery() {
   );
 }
 
-function Gifts() {
+function Details() {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
 
@@ -255,22 +257,31 @@ function Gifts() {
   }
 
   return (
-    <section className="details section" aria-label="Vestimenta y regalos">
-      <div className="details__item">
-        <h2>Vestimenta</h2>
-        <p>{invitation.dressCode}</p>
-      </div>
-      {invitation.giftAlias && (
-        <div className="details__item">
-          <h2>Regalos</h2>
-          <details>
-            <summary>Ver alias</summary>
-            <p className="gift-alias">{invitation.giftAlias}</p>
-            <button className="button button--outline" type="button" onClick={copyAlias}>Copiar alias</button>
-            <p role="status" className="feedback">{copyFailed ? 'Podés seleccionar el alias y copiarlo manualmente.' : copied ? 'Alias copiado.' : ''}</p>
+    <section className="details section" aria-labelledby="details-title">
+      <h2 id="details-title">Detalles de la boda</h2>
+      <div className="details__list">
+        <details className="details__item">
+          <summary>Dress code</summary>
+          <div className="details__body"><p>{invitation.dressCode}</p></div>
+        </details>
+        {invitation.childrenNotice && (
+          <details className="details__item">
+            <summary>Niños</summary>
+            <div className="details__body"><p>{invitation.childrenNotice}</p></div>
           </details>
-        </div>
-      )}
+        )}
+        {invitation.giftAlias && (
+          <details className="details__item">
+            <summary>Regalo</summary>
+            <div className="details__body">
+              <p>Si querés hacernos un regalo, podés usar este alias.</p>
+              <p className="gift-alias">{invitation.giftAlias}</p>
+              <button className="button button--outline" type="button" onClick={copyAlias}>Copiar alias</button>
+              <p role="status" className="feedback">{copyFailed ? 'Podés seleccionar el alias y copiarlo manualmente.' : copied ? 'Alias copiado.' : ''}</p>
+            </div>
+          </details>
+        )}
+      </div>
     </section>
   );
 }
@@ -318,23 +329,28 @@ function Attendance() {
 
   return (
     <section className="attendance section" aria-labelledby="rsvp-title">
-      <h2 id="rsvp-title">Confirmá tu asistencia</h2>
-      {demo && <p className="form-note">Formulario de prueba.</p>}
-      <form onSubmit={submit}>
-        <label>Nombre y apellido <input name="name" autoComplete="name" required maxLength={120} /></label>
-        <label>¿Vas a venir?
-          <select name="attendance" defaultValue="" required>
-            <option value="" disabled>Elegí una opción</option>
-            <option value="si">Sí, voy a asistir</option>
-            <option value="no">No voy a poder asistir</option>
-          </select>
-        </label>
-        <label>Restricciones alimentarias <span>(opcional)</span>
-          <textarea name="diet" rows={2} maxLength={400} />
-        </label>
-        <button className="button" type="submit" disabled={sending}>{sending ? 'Enviando…' : 'Enviar respuesta'}</button>
-        {status && <p className="feedback" role="status">{status}</p>}
-      </form>
+      <span className="attendance__symbol" aria-hidden="true">♡</span>
+      <h2 id="rsvp-title">Confirmación de asistencia</h2>
+      <p className="attendance__message">Completá un formulario por cada invitado y contanos si tiene alguna restricción alimentaria.</p>
+      <details className="attendance__disclosure">
+        <summary className="button">Confirmar mi asistencia</summary>
+        {demo && <p className="form-note">Formulario de prueba.</p>}
+        <form onSubmit={submit}>
+          <label>Nombre y apellido <input name="name" autoComplete="name" required maxLength={120} /></label>
+          <label>¿Vas a venir?
+            <select name="attendance" defaultValue="" required>
+              <option value="" disabled>Elegí una opción</option>
+              <option value="si">Sí, voy a asistir</option>
+              <option value="no">No voy a poder asistir</option>
+            </select>
+          </label>
+          <label>Restricciones alimentarias <span>(opcional)</span>
+            <textarea name="diet" rows={2} maxLength={400} />
+          </label>
+          <button className="button" type="submit" disabled={sending}>{sending ? 'Enviando…' : 'Enviar respuesta'}</button>
+          {status && <p className="feedback" role="status">{status}</p>}
+        </form>
+      </details>
     </section>
   );
 }
@@ -390,24 +406,24 @@ function App() {
             {playing ? 'Pausar música' : 'Reproducir música'}
           </button>}
           <section ref={intro} tabIndex={-1} className="intro section" aria-labelledby="countdown-title">
+            <time className="intro__date" dateTime={start}>{dateFormat.format(new Date(start))}</time>
             <p className="intro__message">{invitation.message}</p>
             <h2 id="countdown-title">Falta cada vez menos</h2>
             <Countdown />
           </section>
           <div className="event-list">
-            <EventSection id="ceremony-title" title="Ceremonia" event={ceremony} />
-            <EventSection id="party-title" title="Fiesta" event={party} />
-            <div className="event-list__calendar">
-              <button className="button button--outline" type="button" onClick={() => downloadCalendar(invitation)}>Agendar</button>
+            <div className="event-list__inner">
+              <EventSection id="ceremony-title" title="Ceremonia" event={ceremony} symbol="◇" />
+              <EventSection id="party-title" title="Fiesta" event={party} symbol="✧" />
             </div>
           </div>
           <Gallery />
-          <Gifts />
+          <Details />
           <Attendance />
           <footer className="closing section">
             <Monogram />
-            <p>{invitation.closing}</p>
-            <p className="closing__signature">{title}</p>
+            <p className="closing__message">{invitation.closing}</p>
+            <p>{title}</p>
           </footer>
         </main>
       )}
