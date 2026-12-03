@@ -1,0 +1,34 @@
+const publicFile = (path) => `${import.meta.env.BASE_URL}${path}`;
+const eventStart = '2027-02-26T20:00:00-03:00';
+
+export const invitation = {
+  names: ['Paula', 'Luis'],
+  start: eventStart,
+  end: '2027-02-27T03:00:00-03:00',
+  timeZone: 'America/Argentina/Buenos_Aires',
+  ceremony: {
+    at: eventStart,
+    venue: 'Parroquia San Gabriel de la Dolorosa',
+    address: 'Gaspar Campos 759, Vicente López',
+    mapUrl: 'https://www.google.com/maps/place/Parroquia+San+Gabriel,+Vicente+L%C3%B3pez+Buenos+Aires+AR,+Gaspar+Campos+759,+B1638+ARM/data=!4m2!3m1!1s0x95bcb6b20e45e311:0xd8e9df4896f52335!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBzI2LjQ3LjAYACDXggMqaSwxMDA4MjY0NzksMTAwODQwMDQ1LDEwMDc5NDUwNiw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSwxMDA4NDgwOTYsMTAwODI1MDI1LDEwMDgyNzk3NUICQVI%3D&skid=59854321-4e54-4f96-bb11-15a05316cd2e&g_st=aw',
+  },
+  party: {
+    at: '2027-02-26T22:00:00-03:00',
+    venue: 'Altos de Olivos',
+    address: 'Francisco Borges 100, Olivos',
+    mapUrl: 'https://www.google.com/maps/place/Altos+de+Olivos+Eventos,+Francisco+Borges+100,+B1636+Olivos,+Provincia+de+Buenos+Aires/data=!4m2!3m1!1s0x95bcb179e418b69d:0x91bcea26081c2913!18m1!1e1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBzI2LjQ3LjAYACDXggMqaSwxMDA4MjY0NzksMTAwODQwMDQ1LDEwMDc5NDUwNiw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSwxMDA4NDgwOTYsMTAwODI1MDI1LDEwMDgyNzk3NUICQVI%3D&skid=95200bd2-b6ba-48ed-a46b-1c60e96e48f3&g_st=aw',
+  },
+  message: "L'amour vainc tout",
+  closing: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+  dressCode: 'Elegante',
+  giftAlias: 'paula.luis.demo',
+  cover: publicFile('images/portada.jpeg'),
+  audio: '',
+  rsvpUrl: '',
+  gallery: [
+    { src: publicFile('images/galeria/1.jpeg'), alt: 'Paula y Luis abrazados al aire libre' },
+    { src: publicFile('images/galeria/2.jpeg'), alt: 'Paula y Luis sentados en el teatro' },
+    { src: publicFile('images/galeria/3.jpeg'), alt: 'Paula y Luis brindando con anteojos blancos' },
+    { src: publicFile('images/galeria/4.jpeg'), alt: 'Paula y Luis junto a una baranda' },
+  ],
+};
