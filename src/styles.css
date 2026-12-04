@@ -344,7 +344,7 @@ h1:focus { outline: none; }
 .feedback:empty { display: none; }
 
 .attendance { background: #7d7976; color: #0b0807; }
-.attendance h2 { max-width: 34rem; margin-inline: auto; text-wrap: balance; }
+.attendance h2 { max-width: 34rem; margin-inline: auto; color: #fff; text-wrap: balance; }
 .attendance__subtitle {
   max-width: 34rem;
   margin: .75rem auto 0;

@@ -266,7 +266,10 @@ function Details() {
       <div className="details__list">
         <details className="details__item">
           <summary><span><SectionGif file="dresscode.gif" />Dress code</span></summary>
-          <div className="details__body"><p>{invitation.dressCode}</p></div>
+          <div className="details__body">
+            <p>{invitation.dressCode}</p>
+            <p>{invitation.dressCodeNote}</p>
+          </div>
         </details>
         {invitation.childrenNotice && (
           <details className="details__item">
@@ -278,7 +281,7 @@ function Details() {
           <details className="details__item">
             <summary><span><SectionGif file="regalo.gif" />Regalo</span></summary>
             <div className="details__body">
-              <p>Si querés hacernos un regalo, podés usar este alias.</p>
+              <p>{invitation.giftMessage}</p>
               <p className="gift-alias">{invitation.giftAlias}</p>
               <button className="button button--outline" type="button" onClick={copyAlias}>Copiar alias</button>
               <p role="status" className="feedback">{copyFailed ? 'Podés seleccionar el alias y copiarlo manualmente.' : copied ? 'Alias copiado.' : ''}</p>
