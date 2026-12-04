@@ -308,9 +308,9 @@ h1:focus { outline: none; }
 }
 
 .details { background: #f9f5f2; }
-.details__list { width: min(100%, 35rem); margin: 1.75rem auto 0; text-align: left; }
-.details__item { border-block-start: 1px solid #aa828b; }
-.details__item:last-child { border-block-end: 1px solid #aa828b; }
+.details__list { width: min(100%, 35rem); margin: 1.75rem auto 0; color: #000; text-align: left; }
+.details__item { border-block-start: 1px solid currentColor; }
+.details__item:last-child { border-block-end: 1px solid currentColor; }
 .details summary {
   display: flex;
   min-height: 3.5rem;
@@ -318,7 +318,6 @@ h1:focus { outline: none; }
   justify-content: space-between;
   gap: 1rem;
   padding-inline: .6rem;
-  color: var(--wine);
   font-weight: 600;
 }
 .details summary span {
@@ -343,7 +342,7 @@ h1:focus { outline: none; }
 
 .attendance { background: #7d7976; color: #0b0807; }
 .attendance h2 { max-width: 34rem; margin-inline: auto; color: #fff; text-wrap: balance; }
-.attendance__subtitle {
+.attendance__subtitle, .photo-album__subtitle {
   max-width: 34rem;
   margin: .75rem auto 0;
   text-wrap: balance;
@@ -356,7 +355,7 @@ h1:focus { outline: none; }
   color: var(--ink);
 }
 
-.photo-album { background: var(--rose); }
+.photo-album { background: #7d7976; color: #fff; }
 .photo-album__qr {
   width: min(100%, 14.5rem);
   height: auto;
@@ -364,6 +363,7 @@ h1:focus { outline: none; }
   border: 1px solid var(--line);
   border-radius: .35rem;
 }
+.photo-album .button { border-color: #f9f5f2; background: #f9f5f2; color: #000; }
 
 .closing { background: var(--plum); color: var(--light); }
 .closing > .monogram { color: #f0cbd3; }

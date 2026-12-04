@@ -315,6 +315,7 @@ function PhotoAlbum() {
   return (
     <section className="photo-album section" aria-labelledby="photo-album-title">
       <h2 id="photo-album-title">¡Compartí tus fotos!</h2>
+      <p className="photo-album__subtitle">Escaneá el QR y compartí con nosotros tus fotos de la noche.</p>
       <img className="photo-album__qr" src={qr} width="456" height="456" alt="Código QR del álbum de fotos de la boda" loading="lazy" />
       <a className="button" href={url}>Ir al álbum</a>
     </section>
