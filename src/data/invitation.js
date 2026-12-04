@@ -26,6 +26,7 @@ export const invitation = {
   childrenNotice: '',
   giftMessage: 'Tu presencia es nuestro mejor regalo. Si querés tener un detalle con nosotros, te dejamos esta opción.',
   giftAlias: 'luisypaula.2027',
+  additionalInfo: 'Estacionamiento disponible en el lugar del evento',
   cover: publicFile('images/portada.jpeg'),
   audio: '',
   rsvpUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSd30Ni7J5W_VDd52avy1mAQN0to6jkOnU-DVGKT9JFQexDI_Q/viewform',

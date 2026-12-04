@@ -53,8 +53,6 @@ h1:focus { outline: none; }
   transition: background-color .2s, color .2s;
 }
 .button:hover { background: var(--plum); }
-.button--outline { background: transparent; color: var(--ink); }
-.button--outline:hover { background: var(--wine); color: var(--light); }
 
 .opening {
   position: fixed;
@@ -200,7 +198,7 @@ h1:focus { outline: none; }
   margin-inline: auto;
 }
 .event { padding: clamp(2.5rem, 5vw, 4rem) 1.25rem; }
-.event .button { background: #7d7976; border-color: #7d7976; }
+.event .button, .details .button { background: #7d7976; border-color: #7d7976; }
 .section-gif {
   width: 6rem;
   height: 6rem;
@@ -309,7 +307,7 @@ h1:focus { outline: none; }
   justify-self: end;
 }
 
-.details { background: var(--rose); }
+.details { background: #f9f5f2; }
 .details__list { width: min(100%, 35rem); margin: 1.75rem auto 0; text-align: left; }
 .details__item { border-block-start: 1px solid #aa828b; }
 .details__item:last-child { border-block-end: 1px solid #aa828b; }

@@ -283,11 +283,15 @@ function Details() {
             <div className="details__body">
               <p>{invitation.giftMessage}</p>
               <p className="gift-alias">{invitation.giftAlias}</p>
-              <button className="button button--outline" type="button" onClick={copyAlias}>Copiar alias</button>
+              <button className="button" type="button" onClick={copyAlias}>Copiar alias</button>
               <p role="status" className="feedback">{copyFailed ? 'Podés seleccionar el alias y copiarlo manualmente.' : copied ? 'Alias copiado.' : ''}</p>
             </div>
           </details>
         )}
+        <details className="details__item">
+          <summary><span><SectionGif file="info.gif" />Info adicional</span></summary>
+          <div className="details__body"><p>{invitation.additionalInfo}</p></div>
+        </details>
       </div>
     </section>
   );
