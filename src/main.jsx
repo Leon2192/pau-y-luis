@@ -372,7 +372,7 @@ function App() {
               <EventSection id="party-title" title="Fiesta" event={party} icon="fiesta.gif" />
             </div>
           </div>
-          <section className="wedding-message section" aria-label={`Mensaje de ${title}`}>
+          <section className="wedding-message wedding-message--with-hearts section" aria-label={`Mensaje de ${title}`}>
             <span className="wedding-message__hearts" aria-hidden="true">
               <span>♡</span><span>♡</span><span>♡</span>
             </span>
@@ -382,6 +382,9 @@ function App() {
             </span>
           </section>
           <Gallery />
+          <div className="wedding-message section">
+            <p>{invitation.galleryMessage}</p>
+          </div>
           <Details />
           <Attendance />
           <PhotoAlbum />
