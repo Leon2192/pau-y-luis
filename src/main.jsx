@@ -212,7 +212,7 @@ function Gallery() {
   return (
     <section className="gallery section" aria-labelledby="gallery-title">
       <SectionGif file="galeria.gif" />
-      <h2 id="gallery-title">Galería</h2>
+      <h2 id="gallery-title" className="gallery__title">{invitation.galleryMessage}</h2>
       <div className="gallery__grid">
         {gallery.map((photo, index) => (
           <button key={photo.src} type="button" className="gallery__thumbnail"
@@ -372,7 +372,7 @@ function App() {
               <EventSection id="party-title" title="Fiesta" event={party} icon="fiesta.gif" />
             </div>
           </div>
-          <section className="wedding-message wedding-message--with-hearts section" aria-label={`Mensaje de ${title}`}>
+          <section className="wedding-message section" aria-label={`Mensaje de ${title}`}>
             <span className="wedding-message__hearts" aria-hidden="true">
               <span>♡</span><span>♡</span><span>♡</span>
             </span>
@@ -382,9 +382,6 @@ function App() {
             </span>
           </section>
           <Gallery />
-          <div className="wedding-message section">
-            <p>{invitation.galleryMessage}</p>
-          </div>
           <Details />
           <Attendance />
           <PhotoAlbum />
