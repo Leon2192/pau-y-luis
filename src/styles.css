@@ -343,7 +343,7 @@ h1:focus { outline: none; }
 .feedback, .details__body .feedback { margin: .55rem 0 0; }
 .feedback:empty { display: none; }
 
-.attendance { background: var(--paper); }
+.attendance { background: #7d7976; color: #0b0807; }
 .attendance h2 { max-width: 34rem; margin-inline: auto; text-wrap: balance; }
 .attendance__subtitle {
   max-width: 34rem;
@@ -351,7 +351,12 @@ h1:focus { outline: none; }
   text-wrap: balance;
 }
 .attendance__deadline { margin: .55rem 0 0; font-size: .9rem; }
-.attendance .button { margin-top: 1.4rem; }
+.attendance .button {
+  margin-top: 1.4rem;
+  border-color: #f9f5f2;
+  background: #f9f5f2;
+  color: var(--ink);
+}
 
 .photo-album { background: var(--rose); }
 .photo-album__qr {
