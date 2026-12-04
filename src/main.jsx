@@ -9,7 +9,6 @@ const initials = names.map((name) => name[0]);
 const timeFormat = new Intl.DateTimeFormat('es-AR', {
   timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
-const dateFormat = new Intl.DateTimeFormat('es-AR', { timeZone, dateStyle: 'long' });
 
 function Monogram() {
   return <span className="monogram" aria-hidden="true">{initials[0]}<i>&amp;</i>{initials[1]}</span>;
@@ -148,29 +147,8 @@ function Countdown() {
   );
 }
 
-function AnimatedIcon({ kind }) {
-  const icon = useRef(null);
-
-  useEffect(() => {
-    const element = icon.current;
-    if (!('IntersectionObserver' in window)) {
-      element.classList.add('section-icon--visible');
-      return undefined;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      element.classList.toggle('section-icon--visible', entry.intersectionRatio >= 0.5);
-    }, { threshold: 0.5 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <span ref={icon} className={`section-icon section-icon--${kind}`} aria-hidden="true">
-      <span className="section-icon__first" />
-      <span className="section-icon__second" />
-      <span className="section-icon__third">{kind === 'balloons' ? '♡' : ''}</span>
-    </span>
-  );
+function SectionGif({ file }) {
+  return <img className="section-gif" src={`${import.meta.env.BASE_URL}${file}`} width="300" height="300" alt="" loading="lazy" />;
 }
 
 function EventSection({ id, title, event, icon }) {
@@ -178,7 +156,7 @@ function EventSection({ id, title, event, icon }) {
 
   return (
     <section className="event section" aria-labelledby={id}>
-      <AnimatedIcon kind={icon} />
+      <SectionGif file={icon} />
       <h2 id={id}>{title}</h2>
       <p className="event__venue">{venue}</p>
       <p className="event__address">{address}</p>
@@ -233,6 +211,7 @@ function Gallery() {
 
   return (
     <section className="gallery section" aria-labelledby="gallery-title">
+      <SectionGif file="galeria.gif" />
       <h2 id="gallery-title">Galería</h2>
       <div className="gallery__grid">
         {gallery.map((photo, index) => (
@@ -286,7 +265,7 @@ function Details() {
       <h2 id="details-title">Detalles de la boda</h2>
       <div className="details__list">
         <details className="details__item">
-          <summary>Dress code</summary>
+          <summary><span><SectionGif file="dresscode.gif" />Dress code</span></summary>
           <div className="details__body"><p>{invitation.dressCode}</p></div>
         </details>
         {invitation.childrenNotice && (
@@ -297,7 +276,7 @@ function Details() {
         )}
         {invitation.giftAlias && (
           <details className="details__item">
-            <summary>Regalo</summary>
+            <summary><span><SectionGif file="regalo.gif" />Regalo</span></summary>
             <div className="details__body">
               <p>Si querés hacernos un regalo, podés usar este alias.</p>
               <p className="gift-alias">{invitation.giftAlias}</p>
@@ -314,7 +293,7 @@ function Details() {
 function Attendance() {
   return (
     <section className="attendance section" aria-labelledby="rsvp-title">
-      <AnimatedIcon kind="envelope" />
+      <SectionGif file="confirm.gif" />
       <h2 id="rsvp-title">Confirmación de asistencia</h2>
       <a className="button" href={invitation.rsvpUrl}>Confirmar mi asistencia</a>
     </section>
@@ -384,15 +363,13 @@ function App() {
             {playing ? 'Pausar música' : 'Reproducir música'}
           </button>}
           <section ref={intro} tabIndex={-1} className="intro section" aria-labelledby="countdown-title">
-            <time className="intro__date" dateTime={start}>{dateFormat.format(new Date(start))}</time>
-            <p className="intro__message">{invitation.message}</p>
-            <h2 id="countdown-title">Falta cada vez menos</h2>
+            <h2 id="countdown-title" className="intro__title">Falta cada vez menos</h2>
             <Countdown />
           </section>
           <div className="event-list">
             <div className="event-list__inner">
-              <EventSection id="ceremony-title" title="Ceremonia" event={ceremony} icon="rings" />
-              <EventSection id="party-title" title="Fiesta" event={party} icon="balloons" />
+              <EventSection id="ceremony-title" title="Ceremonia" event={ceremony} icon="estrellas.gif" />
+              <EventSection id="party-title" title="Fiesta" event={party} icon="fiesta.gif" />
             </div>
           </div>
           <Gallery />
