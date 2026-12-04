@@ -26,6 +26,10 @@ export const invitation = {
   cover: publicFile('images/portada.jpeg'),
   audio: '',
   rsvpUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSd30Ni7J5W_VDd52avy1mAQN0to6jkOnU-DVGKT9JFQexDI_Q/viewform',
+  photoAlbum: {
+    url: 'https://photos.google.com/share/AF1QipO8MpalrVT1JYweMhMS0ILCSDRTnKiFZpH8zUFrW3a3I5TYvCTa_mP5FmASd9dHMA?key=YVpzRHhuNXpRMGEyWDVEdEZPSTJvdGN6WlBVUzhB',
+    qr: publicFile('images/album-qr.png'),
+  },
   gallery: [
     { src: publicFile('images/galeria/1.jpeg'), alt: 'Paula y Luis abrazados al aire libre' },
     { src: publicFile('images/galeria/2.jpeg'), alt: 'Paula y Luis sentados en el teatro' },

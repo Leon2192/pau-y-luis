@@ -408,6 +408,15 @@ h1:focus { outline: none; }
 .attendance h2 { max-width: 34rem; margin-inline: auto; text-wrap: balance; }
 .attendance .button { margin-top: 1.4rem; }
 
+.photo-album { background: var(--rose); }
+.photo-album__qr {
+  width: min(100%, 14.5rem);
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+
 .closing { background: var(--plum); color: var(--light); }
 .closing > .monogram { color: #f0cbd3; }
 .closing > p { margin: .6rem auto 0; }

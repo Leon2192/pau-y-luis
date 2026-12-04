@@ -321,6 +321,18 @@ function Attendance() {
   );
 }
 
+function PhotoAlbum() {
+  const { url, qr } = invitation.photoAlbum;
+
+  return (
+    <section className="photo-album section" aria-labelledby="photo-album-title">
+      <h2 id="photo-album-title">¡Compartí tus fotos!</h2>
+      <img className="photo-album__qr" src={qr} width="456" height="456" alt="Código QR del álbum de fotos de la boda" loading="lazy" />
+      <a className="button" href={url}>Ir al álbum</a>
+    </section>
+  );
+}
+
 function App() {
   const [phase, setPhase] = useState('closed');
   const [playing, setPlaying] = useState(false);
@@ -386,6 +398,7 @@ function App() {
           <Gallery />
           <Details />
           <Attendance />
+          <PhotoAlbum />
           <footer className="closing section">
             <Monogram />
             <p className="closing__message">{invitation.closing}</p>
