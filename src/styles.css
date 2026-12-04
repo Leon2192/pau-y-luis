@@ -345,6 +345,12 @@ h1:focus { outline: none; }
 
 .attendance { background: var(--paper); }
 .attendance h2 { max-width: 34rem; margin-inline: auto; text-wrap: balance; }
+.attendance__subtitle {
+  max-width: 34rem;
+  margin: .75rem auto 0;
+  text-wrap: balance;
+}
+.attendance__deadline { margin: .55rem 0 0; font-size: .9rem; }
 .attendance .button { margin-top: 1.4rem; }
 
 .photo-album { background: var(--rose); }

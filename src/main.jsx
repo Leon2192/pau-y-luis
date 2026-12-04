@@ -295,6 +295,8 @@ function Attendance() {
     <section className="attendance section" aria-labelledby="rsvp-title">
       <SectionGif file="confirm.gif" />
       <h2 id="rsvp-title">Confirmación de asistencia</h2>
+      <p className="attendance__subtitle">Necesitamos saber si vas a poder acompañarnos. Nos haría muy felices contar con vos.</p>
+      <p className="attendance__deadline">Confirmar antes del <time dateTime="2027-02-06">6 de febrero de 2027</time></p>
       <a className="button" href={invitation.rsvpUrl}>Confirmar mi asistencia</a>
     </section>
   );
@@ -382,8 +384,8 @@ function App() {
             </span>
           </section>
           <Gallery />
-          <Details />
           <Attendance />
+          <Details />
           <PhotoAlbum />
           <footer className="closing section">
             <Monogram />
