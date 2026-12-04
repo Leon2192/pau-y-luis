@@ -174,9 +174,9 @@ h1:focus { outline: none; }
   flex-direction: column-reverse;
   gap: .35rem;
   padding: .75rem .1rem;
-  border-block: 1px solid #b3808f;
+  border-block: 1px solid #fff;
 }
-.countdown dt { color: #0b0807; font-size: .875rem; }
+.countdown dt { color: #fff; font-size: .875rem; }
 .countdown dd {
   margin: 0;
   font: clamp(1.9rem, 6vw, 3.4rem)/1 var(--heading);
