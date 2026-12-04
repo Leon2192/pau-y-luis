@@ -372,6 +372,15 @@ function App() {
               <EventSection id="party-title" title="Fiesta" event={party} icon="fiesta.gif" />
             </div>
           </div>
+          <section className="wedding-message section" aria-label={`Mensaje de ${title}`}>
+            <span className="wedding-message__hearts" aria-hidden="true">
+              <span>♡</span><span>♡</span><span>♡</span>
+            </span>
+            <p lang="fr">{invitation.message}</p>
+            <span className="wedding-message__hearts" aria-hidden="true">
+              <span>♡</span><span>♡</span><span>♡</span>
+            </span>
+          </section>
           <Gallery />
           <Details />
           <Attendance />
