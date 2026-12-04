@@ -20,7 +20,7 @@ export const invitation = {
   },
   message: 'L’amour vainc tout',
   galleryMessage: 'Un poquito de nuestra historia',
-  closing: '¡Te esperamos!',
+  closingImage: publicFile('images/gracias.jpeg'),
   dressCode: 'Elegante',
   dressCodeNote: 'Reservamos los tonos blanco, marfil, crema, plateado, grises y similares para la novia.',
   childrenNotice: '',

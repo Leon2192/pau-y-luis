@@ -103,14 +103,6 @@ h1:focus { outline: none; }
   transition: opacity 140ms ease-out;
 }
 .envelope__video--playing { opacity: 1; }
-.monogram {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .12em;
-  font: 400 1.7em/.95 var(--heading);
-  letter-spacing: -.07em;
-}
-.monogram i { font-size: .62em; }
 
 .envelope--revealing { animation: envelope-exit var(--opening-fade) ease-in-out both; }
 
@@ -365,10 +357,8 @@ h1:focus { outline: none; }
 }
 .photo-album .button { border-color: #f9f5f2; background: #f9f5f2; color: #000; }
 
-.closing { background: var(--plum); color: var(--light); }
-.closing > .monogram { color: #f0cbd3; }
-.closing > p { margin: .6rem auto 0; }
-.closing .closing__message { margin-top: 1.25rem; font: italic clamp(2.25rem, 7vw, 4rem)/1.12 var(--heading); }
+.closing { background: #fdf9f8; }
+.closing img { width: min(100%, 40rem); height: auto; margin-inline: auto; }
 
 @media (max-width: 670px) {
   .event-list__inner { grid-template-columns: minmax(0, 1fr); }

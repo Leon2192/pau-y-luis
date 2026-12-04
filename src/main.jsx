@@ -5,14 +5,9 @@ import './styles.css';
 
 const { names, start, timeZone, ceremony, party, gallery, cover, audio } = invitation;
 const title = names.join(' y ');
-const initials = names.map((name) => name[0]);
 const timeFormat = new Intl.DateTimeFormat('es-AR', {
   timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
-
-function Monogram() {
-  return <span className="monogram" aria-hidden="true">{initials[0]}<i>&amp;</i>{initials[1]}</span>;
-}
 
 function Opening({ revealing, onReveal, onOpen, onStart }) {
   const [started, setStarted] = useState(false);
@@ -395,10 +390,14 @@ function App() {
           <Attendance />
           <Details />
           <PhotoAlbum />
-          <footer className="closing section">
-            <Monogram />
-            <p className="closing__message">{invitation.closing}</p>
-            <p>{title}</p>
+          <footer className="closing">
+            <img
+              src={invitation.closingImage}
+              width="1254"
+              height="1254"
+              alt={`Gracias por acompañarnos en este día tan especial. ${title}.`}
+              loading="lazy"
+            />
           </footer>
         </main>
       )}
