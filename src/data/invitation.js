@@ -24,7 +24,7 @@ export const invitation = {
   dressCode: 'Elegante',
   dressCodeNote: 'Reservamos los tonos blanco, marfil, crema, plateado, grises y similares para la novia.',
   childrenNotice: '',
-  giftMessage: 'Tu presencia es nuestro mejor regalo. Si querés tener un detalle con nosotros, te dejamos esta opción.',
+  giftMessage: 'Si querés tener un detalle con nosotros, te dejamos esta opción.',
   giftAlias: 'luisypaula.2027',
   additionalInfo: 'Estacionamiento disponible en el lugar del evento',
   cover: publicFile('images/portada.jpeg'),
